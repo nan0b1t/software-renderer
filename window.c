@@ -1,0 +1,57 @@
+#include "window.h"
+#include <X11/X.h>
+#include <X11/Xlib.h>
+#include <stdlib.h>
+#include <stdio.h>
+
+EzWindow getEzWindow(int width, int height, const char* name) {
+    EzWindow result;
+
+    result.shouldRun = true;
+
+    result.display = XOpenDisplay(NULL);
+
+    if (result.display == NULL) {
+        perror("failed to open display");
+        exit(1);
+    }
+
+    XSetWindowAttributes attrs;
+    unsigned long valuemask;
+
+    attrs.background_pixel = BlackPixel(result.display, DefaultScreen(result.display));
+    attrs.event_mask = KeyPressMask | KeyReleaseMask | ButtonPressMask | ButtonReleaseMask | ExposureMask;
+    valuemask = CWBackPixel | CWEventMask;
+
+    Window window = XCreateWindow(result.display, DefaultRootWindow(result.display), 0, 0, width, height, 0, CopyFromParent, CopyFromParent, CopyFromParent, valuemask, &attrs);
+    result.xWindow = window;
+
+    XStoreName(result.display, window, name);
+
+    result.wmDeleteMessage = XInternAtom(result.display, "WM_DELETE_WINDOW", False);
+    XSetWMProtocols(result.display, window, &result.wmDeleteMessage, 1);
+    XMapWindow(result.display, window);
+    XFlush(result.display);
+
+    return result;
+}
+
+void killWindow(EzWindow* window) {
+    XDestroyWindow(window->display, window->xWindow);
+    XCloseDisplay(window->display);
+}
+
+void updateWindow(EzWindow* window) {
+    XEvent report;
+
+    while (XPending(window->display)) {
+        XNextEvent(window->display, &report);
+        switch (report.type) {
+            case ClientMessage:
+                if (report.xclient.data.l[0] == window->wmDeleteMessage) {
+                    window->shouldRun = false;
+                }
+                break;
+        }
+    }
+}
