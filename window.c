@@ -1,6 +1,7 @@
 #include "window.h"
 #include <X11/X.h>
 #include <X11/Xlib.h>
+#include <stdbool.h>
 #include <stdlib.h>
 #include <stdio.h>
 
@@ -8,6 +9,7 @@ EzWindow getEzWindow(int width, int height, const char* name) {
     EzWindow result;
 
     result.shouldRun = true;
+    result.exposed = true;
 
     result.display = XOpenDisplay(NULL);
 
@@ -43,10 +45,14 @@ void killWindow(EzWindow* window) {
 
 void updateWindow(EzWindow* window) {
     XEvent report;
+    window->exposed = false;
 
     while (XPending(window->display)) {
         XNextEvent(window->display, &report);
         switch (report.type) {
+            case Expose:
+                window->exposed = true;
+                break;
             case ClientMessage:
                 if (report.xclient.data.l[0] == window->wmDeleteMessage) {
                     window->shouldRun = false;
@@ -54,4 +60,8 @@ void updateWindow(EzWindow* window) {
                 break;
         }
     }
+}
+
+void clearWindow(EzWindow* window) {
+    XClearWindow(window->display, window->xWindow);
 }
