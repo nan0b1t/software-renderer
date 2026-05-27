@@ -1,4 +1,5 @@
 #include "window.h"
+#include "color.h"
 #include <X11/X.h>
 #include <X11/Xlib.h>
 #include <stdbool.h>
@@ -36,6 +37,8 @@ EzWindow getEzWindow(int width, int height, const char* name) {
     XSetWMProtocols(result.display, window, &result.wmDeleteMessage, 1);
     XMapWindow(result.display, window);
     XFlush(result.display);
+
+    result.visInfo = getVisualInfo(DefaultVisual(result.display, DefaultScreen(result.display)));
 
     return result;
 }

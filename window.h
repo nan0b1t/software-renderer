@@ -1,6 +1,7 @@
 #ifndef WINDOW_H
 #define WINDOW_H
 
+#include "color.h"
 #include <X11/X.h>
 #include <X11/Xlib.h>
 #include <stdbool.h>
@@ -14,6 +15,7 @@ typedef struct EzWindow {
     Display* display;
     Atom wmDeleteMessage;
     bool exposed;
+    VisualInfo visInfo;
 } EzWindow;
 
 EzWindow getEzWindow(int width, int height, const char* name);

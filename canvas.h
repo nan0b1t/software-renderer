@@ -14,5 +14,6 @@ typedef struct {
 void initCanvas(EzWindow EzWindow, Canvas* canvas);
 void killCanvas(Canvas* canvas, EzWindow* ezWindow);
 void drawCanvas(const Canvas* canvas, EzWindow* ezWindow);
+void drawRect(int x, int y, int width, int height, unsigned int color);
 
 #endif
