@@ -1,11 +1,14 @@
+#ifndef WINDOW_H
+#define WINDOW_H
+
 #include <X11/X.h>
 #include <X11/Xlib.h>
 #include <stdbool.h>
 
 typedef struct EzWindow {
-    const int width;
-    const int height;
-    const char* name;
+    int width;
+    int height;
+    char* name;
     bool shouldRun;
     Window xWindow;
     Display* display;
@@ -18,3 +21,5 @@ void updateWindow(EzWindow* window);
 void killWindow(EzWindow* window);
 void clearWindow(EzWindow* window);
 void flushWindow(EzWindow* window);
+
+#endif

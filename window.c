@@ -7,6 +7,8 @@
 
 EzWindow getEzWindow(int width, int height, const char* name) {
     EzWindow result;
+    result.width = width;
+    result.height = height;
 
     result.shouldRun = true;
     result.exposed = true;
@@ -64,4 +66,8 @@ void updateWindow(EzWindow* window) {
 
 void clearWindow(EzWindow* window) {
     XClearWindow(window->display, window->xWindow);
+}
+
+void flushWindow(EzWindow* window) {
+    XFlush(window->display);
 }
