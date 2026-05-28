@@ -93,3 +93,20 @@ void drawCanvas(const Canvas* canvas, EzWindow* ezWindow) {
         ((x11Internals *)canvas->platformData)->image, 0, 0, 0, 0, ((x11Internals *)canvas->platformData)->image->width,
         ((x11Internals *)canvas->platformData)->image->height, False);
 }
+
+void fillWithGarbage(Canvas* canvas) {
+    FILE* urandom = fopen("/dev/urandom", "r");
+    if (!urandom) {
+        perror("Failed to open /dev/urandom");
+        return;
+    }
+
+    size_t total_bytes = canvas->width * canvas->height * sizeof(uint32_t);
+
+    size_t bytes_read = fread(canvas->frame, 1, total_bytes, urandom);
+    if (bytes_read != total_bytes) {
+        fprintf(stderr, "couldnt read full garbage frame.\n");
+    }
+
+    fclose(urandom);
+}
