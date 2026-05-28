@@ -24,13 +24,12 @@ int main() {
         lastFrame = currentFrame;
 
         updateWindow(&window);
-        unsigned int* pixels = (unsigned int*)canvas.image->data;
 
         unsigned int color = rgbToPixel(&window.visInfo, r, g, b);
         for (int i = 0;
-            i < (canvas.image->width * canvas.image-> height);
+            i < (canvas.width * canvas.height);
             i++) {
-                pixels[i] = color;
+                canvas.frame[i] = rgbToPixel(&window.visInfo, 255, 0, 0);
         }
         drawCanvas(&canvas, &window);
         flushWindow(&window);

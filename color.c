@@ -8,7 +8,7 @@ VisualInfo getVisualInfo(Visual *visual) {
     vi.gmask = visual->green_mask;
     vi.bmask = visual->blue_mask;
 
-    unsigned long m;
+    uint32_t m;
     vi.rshift = 0;
     for (m = vi.rmask; m && !(m & 1); m >>= 1) vi.rshift++;
 
@@ -21,6 +21,6 @@ VisualInfo getVisualInfo(Visual *visual) {
     return vi;
 }
 
-unsigned long rgbToPixel(VisualInfo *vi, uint8_t r, uint8_t g, uint8_t b) {
-    return ((unsigned long)r << vi->rshift) | ((unsigned long)g << vi->gshift) | ((unsigned long)b << vi->bshift);
+uint32_t rgbToPixel(VisualInfo *vi, uint8_t r, uint8_t g, uint8_t b) {
+    return ((uint32_t)r << vi->rshift) | ((uint32_t)g << vi->gshift) | ((uint32_t)b << vi->bshift);
 }
