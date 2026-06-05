@@ -21,6 +21,7 @@ void initCanvas(EzWindow ezWindow, Canvas* canvas) {
     canvas->width = ezWindow.width;
     canvas->height = ezWindow.height;
     canvas->frame = malloc(canvas->width * canvas->height * sizeof(uint32_t));
+    canvas->visualInfo = ezWindow.visInfo;
 
     canvasX11Internals* xInternals = calloc(1, sizeof(canvasX11Internals));
     xInternals->gc = XCreateGC(display, window, 0, NULL);

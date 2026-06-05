@@ -11,6 +11,7 @@ typedef struct {
     int width;
     int height;
     EzWindow* window;
+    VisualInfo visualInfo;
     void *platformData;
 } Canvas;
 

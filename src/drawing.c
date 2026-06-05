@@ -1,5 +1,7 @@
 #include <stdint.h>
 #include "drawing.h"
+#include "vertex.h"
+#include "vector.h"
 
 void drawRect(int sX, int sY, int width, int height, uint32_t color, Canvas* canvas) {
     if (sX < 0) {
@@ -28,5 +30,19 @@ void drawRect(int sX, int sY, int width, int height, uint32_t color, Canvas* can
         for (int x = 0; x < width; x++) {
             *pixel++ = color;
         }
+    }
+}
+
+Vec2 worldToScreen(Vertex* vertex, int width, int height) {
+    return (Vec2) {
+        .x = width * (((vertex->x / vertex->z) + 1) / 2),
+        .y = height * (((vertex->y / vertex->z) + 1) / 2),
+    };
+}
+
+void drawModel(Model *model, Canvas* canvas) {
+    for (int i = 0; i < model->numVerticies; i++) {
+        Vec2 position = worldToScreen(&(model->verticies[i]), canvas->width, canvas->height);
+        drawRect(position.x, position.y, 20, 20, rgbToPixel(&canvas->visualInfo, 255, 0, 0), canvas);
     }
 }

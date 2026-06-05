@@ -22,6 +22,7 @@ int main() {
         updateWindow(&window);
         fillWithGarbage(&canvas);
         drawRect(-100, 200, 200, 200, rgbToPixel(&window.visInfo, 200, 200, 200), &canvas);
+        drawModel(&model, &canvas);
         drawCanvas(&canvas, &window);
         flushWindow(&window);
     }
