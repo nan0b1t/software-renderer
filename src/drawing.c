@@ -29,5 +29,4 @@ void drawRect(int sX, int sY, int width, int height, uint32_t color, Canvas* can
             *pixel++ = color;
         }
     }
-
 }

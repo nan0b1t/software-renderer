@@ -11,10 +11,7 @@ typedef struct EzWindow {
     int height;
     char* name;
     bool shouldRun;
-    Window xWindow;
-    Display* display;
-    Atom wmDeleteMessage;
-    bool exposed;
+    void* platformData;
     VisualInfo visInfo;
 } EzWindow;
 

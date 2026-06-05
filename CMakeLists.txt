@@ -18,7 +18,10 @@ target_include_directories(core PUBLIC ${PROJECT_INCLUDE_DIR})
 # Platform abstraction layer
 add_library(platform STATIC)
 
-target_include_directories(platform PUBLIC ${PROJECT_INCLUDE_DIR})
+target_include_directories(platform PUBLIC 
+    ${PROJECT_INCLUDE_DIR}
+    ${CMAKE_SOURCE_DIR}/platform/x11
+)
 
 # -------------------------
 # X11 backend (Linux)
